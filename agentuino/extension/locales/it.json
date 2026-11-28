@@ -40,7 +40,7 @@
       }
     },
     "gitignoreAll": "🙈 Git: ignora la cartella di Agentuino",
-    "checkForUpdates": "🔄 Cerca aggiornamenti all'avvio",
+    "checkForUpdates": "🔄 Cerca aggiornamenti",
     "paths": "📁 Percorsi dei programmi …",
     "pathsSelect": "Scegli il programma di cui vuoi cambiare il percorso",
     "pathAuto": "automatico: {0}",
@@ -179,6 +179,7 @@
     "configInvalid": "Il file agentuino/config.json è danneggiato: {0}",
     "fileNotFound": "File non trovato: {0}",
     "processFailed": "{0} è terminato con un errore (codice {1}): {2}",
+    "optionRejected": "{0} non accetta un'opzione della riga di comando passata da Agentuino; probabilmente l'agente è cambiato. Se c'è una configurazione degli agenti più recente, Agentuino la propone subito; altrimenti aggiorna {0} o attendi un aggiornamento di Agentuino. Messaggio: {1}",
     "agentError": "L'agente segnala un errore: {0}",
     "timeout": "Nessuna risposta dall'agente da {0} minuti, interrotto.",
     "busy": "L'agente sta ancora lavorando. Attendi o premi Ferma.",
@@ -401,7 +402,7 @@
     "skip": "Salta questa versione"
   },
   "configUpdate": {
-    "available": "Nuova configurazione degli agenti disponibile per Agentuino (del {0}, installata: {1}). Mantiene aggiornato il collegamento con Claude Code, Codex CLI, Mistral Vibe e Antigravity CLI, per esempio quando cambiano le loro opzioni. Applicarla?",
+    "available": "Nuova configurazione degli agenti disponibile per Agentuino (del {0}, installata: {1}). Mantiene aggiornato il collegamento con gli agenti, per esempio quando cambiano le loro opzioni. Applicarla?",
     "apply": "Applica",
     "later": "Più tardi",
     "skip": "Salta questa versione",

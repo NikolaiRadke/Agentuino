@@ -156,7 +156,7 @@ All settings except the models can be changed in ⚙ → *Settings*.
 | `agentuino.gitignoreAll` | Keep the `agentuino/` folder of a sketch out of Git (default on); off = only backups and attachments are ignored |
 | `agentuino.claudePath` / `codexPath` / `vibePath` / `antigravityPath` / `opencodePath` | Agent path, empty = auto-detect |
 | `agentuino.claudeModel` / `codexModel` / `vibeModel` / `antigravityModel` / `opencodeModel` | Model for new chats, empty = agent default. Each chat can choose its own model and effort below the input field. OpenCode takes `provider/model`, e.g. `ollama/qwen2.5-coder` |
-| `agentuino.checkForUpdates` | Check for new versions and agent configurations at startup; nothing is stored without asking (default on) |
+| `agentuino.checkForUpdates` | Check for new versions at startup and for new agent configurations at startup, once a day and when an agent rejects an option; nothing is stored without asking (default on) |
 | `agentuino.arduinoCliPath` | Path to arduino-cli, empty = the one bundled with the IDE |
 
 ## Uninstall

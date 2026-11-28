@@ -159,6 +159,15 @@ test('an expired login gets a message with the login command', async () => {
     assert.match(error.text, /claude → \/login/);
 });
 
+test('an option the agent rejects gets a hint at the agent configuration', async () => {
+    await newSketch('BadOption');
+    const entries = await ide.send('BAD_OPTION');
+    const error = entries.find(e => e.role === 'error');
+    assert.ok(error);
+    assert.match(error.text, /agent configuration/);
+    assert.match(error.text, /unknown option '--output-format'/);
+});
+
 test('without compile check nothing is compiled', async () => {
     ide.settings.compileCheck = false;
     try {

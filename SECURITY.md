@@ -19,7 +19,7 @@ Agentuino starts an AI agent (Claude Code, Mistral Vibe, Codex CLI, Antigravity 
 
 ## Network access
 
-At startup Agentuino reads two files from this repository on raw.githubusercontent.com: `package.json` (new version?) and `agentConfigs.json` (new agent options?). Nothing is downloaded and stored without asking. Switch both checks off with `agentuino.checkForUpdates`.
+Agentuino reads two files from this repository on raw.githubusercontent.com: `installer/version.json` at startup (new version?) and `agentConfigs.json` at startup, once a day and when an agent rejects a command line option (new agent options?). Nothing is downloaded and stored without asking. Switch both checks off with `agentuino.checkForUpdates`.
 
 Downloaded agent configurations are pure JSON data, never executed, and strictly validated before use: one bad field rejects the whole file, and agent commands and install locations must name the agent itself. Install commands are only shown for copying, never run.
 

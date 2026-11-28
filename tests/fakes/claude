@@ -4,7 +4,8 @@
  * decide what it does with the sketch in the current folder:
  *   WRITE_OK, WRITE_BROKEN, WRITE_STUBBORN (stays broken), WRITE_LIB,
  *   WRITE_RAM (high RAM use), INSTALL_LIB (calls arduino-cli from PATH),
- *   AUTH_FAIL. Anything else is a question: no change.
+ *   AUTH_FAIL, BAD_OPTION (exits like a CLI that no longer knows an option).
+ *   Anything else is a question: no change.
  * A repair prompt ("Compiler output:") fixes the code unless it is stubborn.
  * Every call is appended to $FAKE_AGENT_LOG.
  */
@@ -42,6 +43,11 @@ process.stdin.on('end', () => {
     const sessionId = resume >= 0 ? args[resume + 1] : 'claude-session-1';
     if (sessionId === 'gone') {
         process.stderr.write('No conversation found with session ID: gone\n');
+        process.exit(1);
+    }
+    // Commander's wording, as Claude Code prints it
+    if (prompt.includes('BAD_OPTION')) {
+        process.stderr.write("error: unknown option '--output-format'\n");
         process.exit(1);
     }
     out({ type: 'system', subtype: 'init', session_id: sessionId });

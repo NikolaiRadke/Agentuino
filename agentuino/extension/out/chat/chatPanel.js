@@ -520,6 +520,8 @@ class ChatPanel {
                 this.showSetup();
             } else {
                 this.addEntry('error', this.describeError(err));
+                // Maybe fixed by a newer agent configuration: offer it right away
+                if (err.code === 'OPTION_REJECTED') this.deps.onOptionRejected?.();
             }
             this.setBusy(false);
         }
@@ -1286,6 +1288,8 @@ class ChatPanel {
             case 'BUSY': return t('errors.busy');
             case 'PROCESS_FAILED':
                 return t('errors.processFailed', err.adapter?.name || t('errors.anAgent'), err.exitCode ?? '?', err.message);
+            case 'OPTION_REJECTED':
+                return t('errors.optionRejected', err.adapter?.name || t('errors.anAgent'), err.message);
             case 'AGENT_TOO_OLD':
                 return t('errors.agentTooOld', err.adapter.name, err.version || '?',
                     err.adapter.minVersion, err.adapter.updateHint);

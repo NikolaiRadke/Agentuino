@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 
 const registry = env.ext('out/agents/registry.js');
-const { AgentRunner } = env.ext('out/agents/agentRunner.js');
+const { AgentRunner, OPTION_REJECTED_PATTERN } = env.ext('out/agents/agentRunner.js');
 
 const FAKES = { claudecode: 'claude', codex: 'codex', vibe: 'vibe', antigravity: 'agy', opencode: 'opencode' };
 const EXPECTED = {
@@ -79,6 +79,24 @@ for (const id of ['claudecode', 'codex', 'vibe', 'opencode']) {
         await assert.rejects(run(id, 'hello', 'gone'), { code: 'SESSION_NOT_FOUND' });
     });
 }
+
+test('an option the agent does not know is reported as such', async () => {
+    await assert.rejects(run('claudecode', 'BAD_OPTION'), { code: 'OPTION_REJECTED' });
+});
+
+test('option errors of all CLI parsers are recognized', () => {
+    const messages = [
+        "error: unknown option '--output-format'",                  // commander (Claude Code)
+        "error: unexpected argument '--json' found",                // clap (Codex)
+        "error: unrecognized subcommand 'exec'",                    // clap (Codex)
+        'vibe: error: unrecognized arguments: --prompt',            // argparse (Vibe)
+        'Unknown arguments: format, print-logs',                    // yargs (OpenCode)
+        'Error: unknown flag: --output',                            // cobra (agy)
+        "Error: unknown shorthand flag: 'p' in -p"                  // cobra (agy)
+    ];
+    for (const message of messages) assert.match(message, OPTION_REJECTED_PATTERN);
+    assert.doesNotMatch('Error: rate limit exceeded', OPTION_REJECTED_PATTERN);
+});
 
 test('antigravity: prompt goes in as one JSON line', async () => {
     await run('antigravity', 'Line one\n"quoted"');

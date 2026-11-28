@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- New agent configurations are looked for at startup and then once a day,
+  the IDE often stays open for days
+- An agent that rejects a command line option (unknown option, flag or
+  subcommand) gets its own error message, and a newer agent configuration is
+  offered right away, even one the user skipped before
+- Settings menu: "Check for updates" instead of "Check for updates at startup"
+- Notice about a new agent configuration no longer lists the agents (OpenCode
+  was missing)
+
 ## 1.3.0
 
 Changes view, project list, library docs, settings menu, chat comfort.

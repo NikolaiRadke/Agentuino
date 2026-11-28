@@ -35,6 +35,8 @@ const { RulesPanel } = require('./ui/rulesPanel');
 const CONFIG_SECTION = 'agentuino';
 const STATUS_BAR_PRIORITY = 100;
 const UPDATE_CHECK_DELAY_MS = 5000;
+// The IDE often stays open for days: look for a newer agent configuration again
+const CONFIG_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const EXECUTABLE_MODE = 0o755;
 // Agentuino's commands for the agent in bin/
 const AGENT_TOOLS = ['agentuino-serial', 'agentuino-debug'];
@@ -48,6 +50,9 @@ let statusBarItem = null;
 let boardDetector = null;
 let extensionPath = null;
 let updateTimer = null;
+let configCheckInterval = null;
+// One config notice at a time (daily check and check after an option error)
+let configNoticeOpen = false;
 
 // ===== SETTINGS & LOCALE =====
 
@@ -253,7 +258,8 @@ function openChat() {
         getSettings,
         onBusyChange: updateStatusBar,
         showSettingsMenu,
-        chooseAgent
+        chooseAgent,
+        onOptionRejected: () => checkForConfigUpdate({ afterError: true }).catch(() => {})
     });
 }
 
@@ -455,12 +461,28 @@ async function checkForUpdates() {
 /**
  * Offer a newer agent configuration (command line options, install data).
  * Only the check runs on its own; storing needs the user's ok.
+ * @param {Object} [options]
+ * @param {boolean} [options.afterError] - An agent rejected an option: offer a skipped version too
  */
-async function checkForConfigUpdate() {
+async function checkForConfigUpdate({ afterError = false } = {}) {
     const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
-    if (!config.get('checkForUpdates', true)) return;
+    if (!config.get('checkForUpdates', true) || configNoticeOpen) return;
 
-    const update = await registry.findConfigUpdate(config.get('skipConfigVersion', ''));
+    configNoticeOpen = true;
+    try {
+        await offerConfigUpdate(config, afterError);
+    } finally {
+        configNoticeOpen = false;
+    }
+}
+
+/**
+ * Look for a newer agent configuration and ask the user
+ * @param {vscode.WorkspaceConfiguration} config - Agentuino settings
+ * @param {boolean} afterError - An agent rejected an option
+ */
+async function offerConfigUpdate(config, afterError) {
+    const update = await registry.findConfigUpdate(afterError ? '' : config.get('skipConfigVersion', ''));
     if (!update) return;
 
     const apply = t('configUpdate.apply');
@@ -785,6 +807,7 @@ function activate(context) {
         // One after the other, so two notices do not pop up at once
         checkForUpdates().catch(() => {}).then(() => checkForConfigUpdate()).catch(() => {});
     }, UPDATE_CHECK_DELAY_MS);
+    configCheckInterval = setInterval(() => checkForConfigUpdate().catch(() => {}), CONFIG_CHECK_INTERVAL_MS);
 
     context.subscriptions.push(
         statusBarItem,
@@ -815,6 +838,7 @@ function activate(context) {
  */
 function deactivate() {
     clearTimeout(updateTimer);
+    clearInterval(configCheckInterval);
     ChatPanel.current?.runner.stop();
     boardDetector?.dispose();
 }

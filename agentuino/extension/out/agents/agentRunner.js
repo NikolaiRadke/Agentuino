@@ -29,6 +29,10 @@ const STOP_GRACE_MS = 3000;
 const MAX_STDERR_CHARS = 4000;
 const RUN_DIR_PREFIX = 'agentuino-run-';
 const RUN_DIR_RANDOM_BYTES = 4;
+// How the CLI parsers report an option or subcommand they do not know:
+// commander (Claude Code), clap (Codex), argparse (Vibe), yargs (OpenCode), cobra (agy).
+// Usually the agent changed its options and agentConfigs.json is out of date.
+const OPTION_REJECTED_PATTERN = /\b(unknown (option|argument|flag|shorthand flag|command)|unrecognized (option|argument|subcommand)|unexpected argument)s?\b/i;
 
 // Inherited by the agent's shell commands: no arduino-cli update nag
 const EXTRA_ENV = { ARDUINO_UPDATER_ENABLE_NOTIFICATION: 'false' };
@@ -168,6 +172,8 @@ class AgentRunner {
                     resolve({ stopped: false, errorType: null, costUsd: null, ...result });
                 } else if (sessionId && adapter.sessionNotFound?.test(stderr)) {
                     reject(createError('SESSION_NOT_FOUND', stderr.trim()));
+                } else if (OPTION_REJECTED_PATTERN.test(stderr)) {
+                    reject(createError('OPTION_REJECTED', stderr.trim(), { exitCode }));
                 } else {
                     reject(createError('PROCESS_FAILED', stderr.trim() || `Exit code ${exitCode}`, { exitCode }));
                 }
@@ -235,4 +241,4 @@ class AgentRunner {
     }
 }
 
-module.exports = { AgentRunner };
+module.exports = { AgentRunner, OPTION_REJECTED_PATTERN };

@@ -221,7 +221,7 @@
         "agentuino.checkForUpdates": {
           "type": "boolean",
           "default": true,
-          "description": "Check at startup for new Agentuino versions and agent configurations. Nothing is downloaded and stored without asking."
+          "description": "Check for new Agentuino versions at startup and for new agent configurations at startup, once a day and when an agent rejects an option. Nothing is downloaded and stored without asking."
         },
         "agentuino.skipUpdateVersion": {
           "type": "string",
