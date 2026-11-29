@@ -12,7 +12,7 @@ Agentuino drives the command line agents **Claude Code**, **Mistral Vibe**, **Co
 > Agentuino is tested on Linux and Windows. macOS and Codex CLI are untested so far: please tell how it went in the [issues](https://github.com/NikolaiRadke/Agentuino/issues), it works or not.
 
 🆕 What's new?
-* **29.11.2026** **V1.3.1**: GitHub Copilot CLI as sixth agent (experimental), agent configurations update themselves safely.
+* **29.11.2026** **V1.3.1**: GitHub Copilot CLI as sixth agent, agent configurations update themselves safely.
     -- More news? Check the [newsblog](NEWS.md).
 
 ## Features
