@@ -9,6 +9,9 @@
  * model suggestions and effort levels.
  * Shipped in config/agentConfigs.json; a newer copy from GitHub is stored in
  * ~/.agentuino/ only after the user agreed. Pure data (JSON), never executed.
+ * A download may not bring in new programs, hosts or packages: what Agentuino
+ * starts or shows as a command must use only the words of the shipped file
+ * (paths in URLs may change). See checkPinned().
  * Pure Node, no VS Code API.
  */
 
@@ -45,10 +48,18 @@ const EFFORT_PATTERN = /^\w[\w.-]*$/;
 const MAX_EFFORT_CHARS = 40;
 // Output formats of the model list commands, parsed by modelCatalog.js
 const MODELS_FORMATS = ['lines', 'codex-json', 'opencode-verbose'];
+// Fields Agentuino runs or shows as a command or address
+const PINNED_FIELDS = ['install.unix', 'install.windows', 'installUrl', 'updateHint', 'setupCommand', 'loginHint'];
+// "https://host/path": only the host counts, the path may change
+const URL_WORD = /^[a-z][\w+.-]*:\/\/([^/?#\s]+)/i;
+// "@scope/name@latest" or "name@1.2.3": the version tag may change
+const PACKAGE_VERSION = /^(@?[^@\s]+)@[\w.^~-]+$/;
 
 // ===== STATE =====
 
 let current = null;
+// The shipped file: the trusted base for downloads
+let bundledConfig = null;
 
 // ===== VALIDATION =====
 
@@ -125,7 +136,8 @@ function checkAgent(agent) {
         helpArgs: isOptional(agent.helpArgs, v => Array.isArray(v) && v.every(isStringArray)),
         installUrl: isString(agent.installUrl) && agent.installUrl.startsWith('https://'),
         install: isString(agent.install?.unix) && isString(agent.install?.windows),
-        setupCommand: isString(agent.setupCommand),
+        // Started in a terminal: always the agent itself, never another program
+        setupCommand: isString(agent.setupCommand) && agent.setupCommand.split(' ')[0] === agent.command,
         loginHint: isString(agent.loginHint),
         candidates: hasValidCandidates(agent),
         'args.base': isStringArray(args.base),
@@ -162,6 +174,54 @@ function validate(config, requiredIds) {
     for (const id of requiredIds) {
         const bad = checkAgent(config.agents?.[id]);
         if (bad) return `${id}.${bad}`;
+    }
+    return null;
+}
+
+/**
+ * Value of a dotted field name ("install.unix")
+ * @param {Object} agent - Agent entry
+ * @param {string} field - Field name
+ * @returns {string} Value or ''
+ */
+function fieldValue(agent, field) {
+    const value = field.split('.').reduce((obj, key) => obj?.[key], agent);
+    return typeof value === 'string' ? value : '';
+}
+
+/**
+ * Words of a command or address as they are compared: hosts instead of URLs,
+ * packages without version tag
+ * @param {string} text - Field value
+ * @returns {string[]} Words
+ */
+function pinnedWords(text) {
+    return text.split(/\s+/).filter(Boolean).map(word => {
+        const url = word.match(URL_WORD);
+        if (url) return url[1].toLowerCase();
+        return word.replace(PACKAGE_VERSION, '$1');
+    });
+}
+
+/**
+ * Check that a configuration adds no new programs, hosts, packages or options
+ * to the fields Agentuino runs or shows as commands. Each agent is compared
+ * with the same agent of the base (the shipped file in the client, main in CI).
+ * Agents the base does not know are not checked: no adapter runs them.
+ * @param {Object} config - Configuration to check
+ * @param {Object} base - Trusted configuration
+ * @returns {string|null} "<agent>.<field>: <word>" of the first new word, null if fine
+ */
+function checkPinned(config, base) {
+    for (const [id, trusted] of Object.entries(base?.agents || {})) {
+        const agent = config?.agents?.[id];
+        if (!agent) continue;
+        if (agent.command !== trusted.command) return `${id}.command: ${agent.command}`;
+        const known = new Set(PINNED_FIELDS.flatMap(field => pinnedWords(fieldValue(trusted, field))));
+        for (const field of PINNED_FIELDS) {
+            const word = pinnedWords(fieldValue(agent, field)).find(w => !known.has(w));
+            if (word) return `${id}.${field}: ${word}`;
+        }
     }
     return null;
 }
@@ -208,8 +268,11 @@ function readFile(file, requiredIds) {
  */
 function load(requiredIds) {
     const bundled = readFile(BUNDLED_FILE, requiredIds);
-    const downloaded = readFile(USER_FILE, requiredIds);
-    if (downloaded && (!bundled || isNewer(downloaded.version, bundled.version))) {
+    bundledConfig = bundled;
+    const stored = readFile(USER_FILE, requiredIds);
+    // Only words the shipped file knows (a download stored by an older version included)
+    const downloaded = stored && bundled && !checkPinned(stored, bundled) ? stored : null;
+    if (downloaded && isNewer(downloaded.version, bundled.version)) {
         current = { config: downloaded, source: 'downloaded' };
     } else if (bundled) {
         current = { config: bundled, source: 'bundled' };
@@ -342,6 +405,7 @@ function defineAdapter(id, code) {
 async function findUpdate(requiredIds, skipped) {
     const remote = await fetchJson(links.RAW_AGENT_CONFIG_PATH);
     if (!remote || validate(remote, requiredIds)) return null;
+    if (!bundledConfig || checkPinned(remote, bundledConfig)) return null;
     if (remote.version === skipped || !current || !isNewer(remote.version, current.config.version)) return null;
     return remote;
 }
@@ -361,6 +425,7 @@ module.exports = {
     load,
     getInfo,
     validate,
+    checkPinned,
     isNewer,
     isModel,
     isEffort,

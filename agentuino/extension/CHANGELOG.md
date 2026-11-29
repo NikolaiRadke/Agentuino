@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.3.1
+
+Copilot CLI, agent configurations that keep themselves up to date safely.
 
 - GitHub Copilot CLI as sixth agent, experimental (copilot --output-format json,
   checked against 1.0.117). No effort levels: Copilot has no option for them
@@ -12,6 +14,12 @@
 - Settings menu: "Check for updates" instead of "Check for updates at startup"
 - Notice about a new agent configuration no longer lists the agents (OpenCode
   was missing)
+- A downloaded agent configuration may not bring in new programs, hosts or
+  packages in the commands Agentuino runs or shows (install, login, update,
+  guide address); only paths in URLs and version tags may change. Otherwise it
+  is ignored. The login command must start with the agent itself
+- CI: safety check of a changed agentConfigs.json against main before any
+  install command runs; Dependabot keeps the workflow actions up to date
 
 ## 1.3.0
 

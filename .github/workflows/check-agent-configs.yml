@@ -10,6 +10,7 @@ on:
       - agentuino/extension/out/agents/agentConfig.js
       - agentuino/extension/out/agents/modelCatalog.js
       - .github/scripts/check-agent-configs.js
+      - .github/scripts/check-config-safety.js
       - .github/workflows/check-agent-configs.yml
   pull_request:
     paths:
@@ -31,6 +32,18 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+
+      # Before anything from the file runs: what is new compared to main?
+      # New programs, hosts, packages or risky options need a human, the
+      # weekly check does not merge then.
+      - name: Safety check against main
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth 1 origin "$BASE_REF"
+          git show FETCH_HEAD:agentuino/extension/config/agentConfigs.json > "$RUNNER_TEMP/base.json"
+          node .github/scripts/check-config-safety.js "$RUNNER_TEMP/base.json"
 
       # The install commands are part of the check: a broken one fails the run
       - name: Install agents

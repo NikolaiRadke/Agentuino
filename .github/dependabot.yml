@@ -1,0 +1,8 @@
+# Keeps the GitHub Actions of the workflows up to date. The weekly check
+# merges these PRs when the tests are green.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
