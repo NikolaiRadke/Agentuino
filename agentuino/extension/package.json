@@ -37,6 +37,7 @@
     "vibe",
     "antigravity",
     "opencode",
+    "copilot",
     "ollama"
   ],
   "activationEvents": [
@@ -131,15 +132,17 @@
             "codex",
             "vibe",
             "antigravity",
-            "opencode"
+            "opencode",
+            "copilot"
           ],
           "enumDescriptions": [
-            "First installed agent: Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI, OpenCode",
+            "First installed agent: Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI, OpenCode, Copilot CLI",
             "Claude Code",
             "Codex CLI",
             "Mistral Vibe",
             "Antigravity CLI",
-            "OpenCode"
+            "OpenCode",
+            "Copilot CLI"
           ],
           "description": "Agent for new chats. Existing chats keep their agent."
         },
@@ -212,6 +215,16 @@
           "type": "string",
           "default": "",
           "description": "OpenCode model for new chats as provider/model (e.g. 'ollama/qwen2.5-coder', see 'opencode models'). Each chat can choose its own. Leave empty to use the OpenCode default."
+        },
+        "agentuino.copilotPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to GitHub Copilot CLI (copilot). Leave empty for auto-detection."
+        },
+        "agentuino.copilotModel": {
+          "type": "string",
+          "default": "",
+          "description": "Copilot CLI model for new chats (e.g. 'auto', 'gpt-5.3-codex', see /model in copilot). Each chat can choose its own. Leave empty to use the Copilot default."
         },
         "agentuino.arduinoCliPath": {
           "type": "string",

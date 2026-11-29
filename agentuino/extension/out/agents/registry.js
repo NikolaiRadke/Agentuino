@@ -18,7 +18,8 @@ const ADAPTERS = [
     require('./adapters/codex'),
     require('./adapters/mistralVibe'),
     require('./adapters/antigravity'),
-    require('./adapters/openCode')
+    require('./adapters/openCode'),
+    require('./adapters/copilot')
 ];
 
 const AUTO = 'auto';

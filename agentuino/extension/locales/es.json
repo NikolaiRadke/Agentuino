@@ -187,7 +187,7 @@
     "notLoggedIn": "{0} no ha iniciado sesión. Abre un terminal e inicia sesión: {1}",
     "agentNotFound": "No se encontró {0}. Instálalo ({1}) o indica su ruta en el menú del engranaje, en «Ajustes → Rutas de programas».",
     "agentUnknown": "Agente desconocido: {0}",
-    "noAgent": "No se encontró ningún agente. Instala Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI u OpenCode y reinicia el IDE.",
+    "noAgent": "No se encontró ningún agente. Instala Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI, OpenCode o Copilot CLI y reinicia el IDE.",
     "anAgent": "El agente",
     "agentTooOld": "{0} {1} es demasiado antiguo, Agentuino necesita al menos la versión {2}. Actualízalo en un terminal con: {3}"
   },
@@ -388,7 +388,7 @@
   },
   "agent": {
     "auto": "Automático",
-    "autoDescription": "el primero instalado: Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI, OpenCode",
+    "autoDescription": "el primero instalado: Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI, OpenCode, Copilot CLI",
     "installed": "instalado",
     "notInstalled": "no encontrado",
     "select": "Elegir el agente para chats nuevos (los chats existentes conservan su agente)",
@@ -432,7 +432,8 @@
       "codex": "Necesita Node.js y una cuenta de ChatGPT o una clave de API de OpenAI.",
       "vibe": "Necesita acceso a Mistral (clave de API).",
       "antigravity": "Gratis con una cuenta de Google, con límites semanales. Ejecuta agy una vez en una terminal e inicia sesión.",
-      "opencode": "Funciona con muchos proveedores, también con modelos locales mediante Ollama. Ejecuta una vez opencode auth login en una terminal o configura un modelo local en la configuración de OpenCode. Con el modo de permisos «acceptEdits», OpenCode es menos estricto que los demás agentes."
+      "opencode": "Funciona con muchos proveedores, también con modelos locales mediante Ollama. Ejecuta una vez opencode auth login en una terminal o configura un modelo local en la configuración de OpenCode. Con el modo de permisos «acceptEdits», OpenCode es menos estricto que los demás agentes.",
+      "copilot": "Necesita un plan de GitHub Copilot y Node.js. Inicia copilot una vez en una terminal e inicia sesión con /login."
     },
     "afterInstall": "Después de instalar, haz clic aquí en «Comprobar de nuevo»; normalmente no hace falta reiniciar el IDE.",
     "recheck": "Comprobar de nuevo",

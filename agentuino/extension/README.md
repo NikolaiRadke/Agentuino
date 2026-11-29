@@ -11,8 +11,9 @@ the agent works directly in your sketch folder, compiles on its own and fixes er
 - One CLI agent, installed and logged in:
   [Claude Code](https://code.claude.com), [Codex CLI](https://github.com/openai/codex),
   [Mistral Vibe](https://docs.mistral.ai/vibe) (version 3 or newer), [Antigravity CLI](https://antigravity.google/docs/cli/)
-  or [OpenCode](https://opencode.ai/docs/) (1.18 or newer, also with local models via Ollama).
-  Codex support is experimental.
+  [OpenCode](https://opencode.ai/docs/) (1.18 or newer, also with local models via Ollama)
+  or [Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli).
+  Codex and Copilot support is experimental.
 
 ## How it works
 
@@ -86,12 +87,12 @@ All settings except the models can be changed in ⚙ → Settings.
 | Setting | Description |
 |---|---|
 | `agentuino.language` | UI language (`auto`, `de`, `en`, `es`, `fr`, `it`) |
-| `agentuino.agent` | Agent for new chats: `auto`, `claudecode`, `codex`, `vibe`, `antigravity`, `opencode` |
+| `agentuino.agent` | Agent for new chats: `auto`, `claudecode`, `codex`, `vibe`, `antigravity`, `opencode`, `copilot` |
 | `agentuino.compileCheck` | Compile after every run that changed code, show flash/RAM or errors (default on) |
 | `agentuino.permissionMode` | `bypassPermissions` (default), `acceptEdits` or `auto` |
 | `agentuino.gitignoreAll` | Keep the `agentuino/` folder out of Git (default on); off = only backups and attachments are ignored |
-| `agentuino.claudePath` / `codexPath` / `vibePath` / `antigravityPath` / `opencodePath` | Agent path, empty = auto-detect |
-| `agentuino.claudeModel` / `codexModel` / `vibeModel` / `antigravityModel` / `opencodeModel` | Model for new chats, empty = agent default. Each chat can choose its own model and effort below the input field |
+| `agentuino.claudePath` / `codexPath` / `vibePath` / `antigravityPath` / `opencodePath` / `copilotPath` | Agent path, empty = auto-detect |
+| `agentuino.claudeModel` / `codexModel` / `vibeModel` / `antigravityModel` / `opencodeModel` / `copilotModel` | Model for new chats, empty = agent default. Each chat can choose its own model and effort below the input field |
 | `agentuino.checkForUpdates` | Check for new versions at startup and for new agent configurations at startup, once a day and when an agent rejects an option; nothing is stored without asking (default on) |
 | `agentuino.arduinoCliPath` | Path to arduino-cli, empty = the one bundled with the IDE |
 

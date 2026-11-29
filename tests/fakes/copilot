@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+/*
+ * Fake GitHub Copilot CLI (--output-format json), lines shaped like copilot 1.0.117.
+ * Prompt words: AUTH_FAIL. Resuming the session "gone" fails on stderr.
+ * Calls go to $FAKE_AGENT_LOG.
+ */
+
+"use strict";
+
+const fs = require('fs');
+const path = require('path');
+
+const args = process.argv.slice(2);
+const out = (type, data, extra = {}) => process.stdout.write(JSON.stringify({ type, data, id: `e${Math.random()}`, ...extra }) + '\n');
+if (args.includes('--version')) {
+    console.log('GitHub Copilot CLI 1.0.117.\nRun \'copilot update\' to check for updates.');
+    process.exit(0);
+}
+
+let prompt = '';
+process.stdin.on('data', data => { prompt += data; });
+process.stdin.on('end', () => {
+    if (process.env.FAKE_AGENT_LOG) {
+        fs.appendFileSync(process.env.FAKE_AGENT_LOG, JSON.stringify({ agent: 'copilot', args, prompt }) + '\n');
+    }
+    const resume = args.indexOf('--resume');
+    const sessionId = resume >= 0 ? args[resume + 1] : 'copilot-session-1';
+    if (sessionId === 'gone') {
+        process.stderr.write("Error: No session, task, or name matched 'gone'.\n");
+        process.exit(1);
+    }
+    out('session.start', { sessionId, copilotVersion: '1.0.117', context: { cwd: process.cwd() } });
+    if (prompt.includes('AUTH_FAIL')) {
+        out('session.error', { errorType: 'authentication', message: 'Not logged in. Run copilot and use /login.' });
+        process.exit(1);
+    }
+    const file = path.join(process.cwd(), 'Test.ino');
+    out('assistant.reasoning_delta', { reasoningId: 'r1', deltaContent: 'Thinking' });
+    out('tool.execution_start', { toolCallId: 'call_1', toolName: 'bash', arguments: { command: 'arduino-cli compile .', description: 'Compile' } });
+    out('tool.shell_output', { toolCallId: 'call_1', stream: 'stdout', text: 'Sketch uses 444 bytes\n' });
+    out('tool.execution_complete', { toolCallId: 'call_1', success: true, shellExecution: { exitCode: 0 }, result: { content: 'Sketch uses 444 bytes\n' } });
+    out('tool.execution_start', { toolCallId: 'custom_call_2', toolName: 'apply_patch',
+        arguments: `*** Begin Patch\n*** Update File: ${file}\n@@\n-a\n+b\n*** End Patch\n` });
+    out('tool.execution_complete', { toolCallId: 'custom_call_2', success: true, result: { content: `Modified 1 file(s): ${file}` } });
+    out('assistant.message_delta', { messageId: 'm1', deltaContent: 'Copilot' });
+    out('assistant.message', { messageId: 'm1', content: 'Copilot answer.', toolRequests: [] });
+    out('assistant.idle', {}, { ephemeral: true });
+    process.stdout.write(JSON.stringify({ type: 'result', sessionId, exitCode: 0, usage: { premiumRequests: 1 } }) + '\n');
+});

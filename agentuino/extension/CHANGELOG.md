@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- GitHub Copilot CLI as sixth agent, experimental (copilot --output-format json,
+  checked against 1.0.117). No effort levels: Copilot has no option for them
 - New agent configurations are looked for at startup and then once a day,
   the IDE often stays open for days
 - An agent that rejects a command line option (unknown option, flag or

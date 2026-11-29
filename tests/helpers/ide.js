@@ -20,6 +20,7 @@ const DEFAULT_SETTINGS = {
     vibePath: env.fake('vibe'),
     antigravityPath: env.fake('agy'),
     opencodePath: env.fake('opencode'),
+    copilotPath: env.fake('copilot'),
     arduinoCliPath: env.fake('arduino-cli')
 };
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-11-19",
+  "version": "2026-11-29",
   "agents": {
     "claudecode": {
       "name": "Claude Code",
@@ -209,6 +209,48 @@
       "modelsCommand": { "args": ["models", "--verbose"], "format": "opencode-verbose" },
       "sessionNotFound": "session not found",
       "authError": "401|unauthori[sz]ed|api key|authenticat|oauth|credential|log ?in|ProviderAuthError"
+    },
+    "copilot": {
+      "name": "Copilot CLI",
+      "experimental": true,
+      "command": "copilot",
+      "versionArgs": ["--version"],
+      "helpArgs": [["--help"]],
+      "minVersion": "1.0.117",
+      "updateHint": "npm install -g @github/copilot@latest",
+      "installUrl": "https://docs.github.com/copilot/how-tos/copilot-cli",
+      "install": {
+        "unix": "npm install -g @github/copilot",
+        "windows": "npm install -g @github/copilot"
+      },
+      "setupCommand": "copilot",
+      "loginHint": "copilot → /login",
+      "candidates": {
+        "unix": [
+          "{home}/.npm-global/bin/copilot",
+          "{home}/.local/bin/copilot",
+          "/usr/local/bin/copilot",
+          "/opt/homebrew/bin/copilot",
+          "/usr/bin/copilot"
+        ],
+        "windows": [
+          "{appData}/npm/copilot.cmd",
+          "{localAppData}/Microsoft/WinGet/Links/copilot.exe"
+        ]
+      },
+      "args": {
+        "base": ["--output-format", "json", "--no-ask-user"],
+        "permissions": {
+          "bypassPermissions": ["--allow-all"],
+          "acceptEdits": ["--allow-tool", "write"],
+          "auto": ["--allow-tool", "write"]
+        },
+        "model": ["--model", "{model}"],
+        "resume": ["--resume", "{session}"]
+      },
+      "models": ["auto"],
+      "sessionNotFound": "session.*not found|no session|invalid session",
+      "authError": "401|unauthori[sz]ed|not logged in|log ?in|authenticat|oauth|no copilot|copilot (access|subscription)"
     }
   }
 }

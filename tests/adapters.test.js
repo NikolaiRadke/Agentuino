@@ -13,13 +13,14 @@ const fs = require('fs');
 const registry = env.ext('out/agents/registry.js');
 const { AgentRunner, OPTION_REJECTED_PATTERN } = env.ext('out/agents/agentRunner.js');
 
-const FAKES = { claudecode: 'claude', codex: 'codex', vibe: 'vibe', antigravity: 'agy', opencode: 'opencode' };
+const FAKES = { claudecode: 'claude', codex: 'codex', vibe: 'vibe', antigravity: 'agy', opencode: 'opencode', copilot: 'copilot' };
 const EXPECTED = {
     claudecode: { session: 'claude-session-1', text: 'Written.', tool: 'Write' },
     codex: { session: 'codex-thread-1', text: 'Codex answer.', tool: 'Bash' },
     vibe: { session: 'vibe-session-1', text: 'Vibe answer.', tool: 'Edit' },
     antigravity: { session: 'agy-conversation-1', text: 'Agy answer.', tool: 'Read' },
-    opencode: { session: 'ses_opencode1', text: 'OpenCode answer.', tool: 'Edit' }
+    opencode: { session: 'ses_opencode1', text: 'OpenCode answer.', tool: 'Edit' },
+    copilot: { session: 'copilot-session-1', text: 'Copilot answer.', tool: 'Edit' }
 };
 
 const sketch = env.makeSketch('Test');
@@ -74,7 +75,7 @@ for (const id of Object.keys(FAKES)) {
     });
 }
 
-for (const id of ['claudecode', 'codex', 'vibe', 'opencode']) {
+for (const id of ['claudecode', 'codex', 'vibe', 'opencode', 'copilot']) {
     test(`${id}: a lost session is reported so the chat can start a new one`, async () => {
         await assert.rejects(run(id, 'hello', 'gone'), { code: 'SESSION_NOT_FOUND' });
     });
@@ -171,6 +172,21 @@ test('shell output: claudecode, codex and vibe pass it on for shell calls only',
     assert.deepEqual(oc[0], { type: 'tool', name: 'Bash', detail: 'echo hallo', id: 'c1' });
     assert.deepEqual(oc[1], { type: 'toolOutput', id: 'c1', output: 'hallo\n', failed: false });
     assert.equal(oc[3].failed, true);
+
+    // Real lines of copilot 1.0.117 (shortened)
+    const start = (toolCallId, command) => ({ type: 'tool.execution_start', data: { toolCallId, toolName: 'bash', arguments: { command } } });
+    const done = (toolCallId, content, exitCode) => ({ type: 'tool.execution_complete', data: { toolCallId, success: true, shellExecution: { exitCode }, result: { content } } });
+    const cp = outputs('copilot', [
+        start('c1', 'echo hallo'), done('c1', 'hallo\n', 0),
+        start('c2', 'ls /gibtsnicht'), done('c2', 'ls: nicht gefunden\n', 2),
+        { type: 'tool.execution_start', data: { toolCallId: 'c3', toolName: 'view', arguments: { path: `${sketch}/Test.ino` } } },
+        { type: 'tool.execution_complete', data: { toolCallId: 'c3', success: false, error: { message: 'Path does not exist' } } }
+    ]);
+    assert.deepEqual(cp[0], { type: 'tool', name: 'Bash', detail: 'echo hallo', id: 'c1' });
+    assert.deepEqual(cp[1], { type: 'toolOutput', id: 'c1', output: 'hallo\n', failed: false });
+    assert.equal(cp[3].failed, true);
+    assert.deepEqual(cp[4], { type: 'tool', name: 'Read', detail: 'Test.ino' });
+    assert.equal(cp.length, 5);
     assert.equal(agy[3].failed, true);
     assert.equal(agy[3].output, "ls: Zugriff auf '/gibtsnicht' nicht möglich\r\n");
 });

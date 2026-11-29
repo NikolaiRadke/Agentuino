@@ -26,6 +26,8 @@
     "agentuino.antigravityModel",
     "agentuino.opencodePath",
     "agentuino.opencodeModel",
+    "agentuino.copilotPath",
+    "agentuino.copilotModel",
     "agentuino.arduinoCliPath",
     "agentuino.checkForUpdates",
     "agentuino.skipUpdateVersion",

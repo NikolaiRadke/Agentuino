@@ -4,7 +4,7 @@
 
 Agentuino brings agentic coding into the **Arduino IDE 2.x** and **VS Code**. You describe in a chat what your Arduino should do. An AI agent works directly in your sketch folder: it writes the code, compiles it, fixes its own errors and can even read what your board prints on the serial port. No copy and paste, no extra windows.
 
-Agentuino drives the command line agents **Claude Code**, **Mistral Vibe**, **Codex CLI** (untested), **Antigravity CLI** (free with a Google account) and **OpenCode** (any provider, local models via Ollama included). It is the little sibling of [AI.duino](https://github.com/NikolaiRadke/AI.duino): no API keys, no feature menus, only the chat.
+Agentuino drives the command line agents **Claude Code**, **Mistral Vibe**, **Codex CLI** (untested), **Antigravity CLI** (free with a Google account), **OpenCode** (any provider, local models via Ollama included) and **Copilot CLI** (untested). It is the little sibling of [AI.duino](https://github.com/NikolaiRadke/AI.duino): no API keys, no feature menus, only the chat.
 
 *Englisch? Kein Problem: Agentuino spricht Deutsch, sobald deine Arduino IDE auf Deutsch eingestellt ist.*
 
@@ -75,11 +75,12 @@ The agent **never uploads on its own**, because a board can drive motors or rela
 | [Codex CLI](https://github.com/openai/codex) | `npm install -g @openai/codex` | Experimental, ChatGPT account |
 | [Antigravity CLI](https://antigravity.google/docs/cli/) | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` (Windows: `irm https://antigravity.google/cli/install.ps1 \| iex`) | Free with a Google account (weekly limits) |
 | [OpenCode](https://opencode.ai/docs/) | `curl -fsSL https://opencode.ai/install \| bash` (Windows: `npm install -g opencode-ai`) | Version 1.18 or newer (not 2.x). Many providers, local models via Ollama |
+| [Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli) | `npm install -g @github/copilot` | Experimental, GitHub Copilot plan |
 
 If no agent is found, the chat shows these commands and checks again after you installed one.
 
 > [!NOTE]
-> Claude Code, Mistral Vibe and Codex CLI use your subscription or API account, Antigravity CLI is free with weekly limits, OpenCode costs whatever your provider charges (nothing for local models). The chat shows the cost of the current chat when the agent reports it.
+> Claude Code, Mistral Vibe and Codex CLI use your subscription or API account, Antigravity CLI is free with weekly limits, OpenCode costs whatever your provider charges (nothing for local models), Copilot CLI uses the premium requests of your Copilot plan. The chat shows the cost of the current chat when the agent reports it.
 
 ## Installation
 
@@ -150,12 +151,12 @@ All settings except the models can be changed in ⚙ → *Settings*.
 | Setting | Description |
 |---|---|
 | `agentuino.language` | UI language (`auto`, `de`, `en`, `es`, `fr`, `it`) |
-| `agentuino.agent` | Agent for new chats: `auto`, `claudecode`, `codex`, `vibe`, `antigravity`, `opencode` |
+| `agentuino.agent` | Agent for new chats: `auto`, `claudecode`, `codex`, `vibe`, `antigravity`, `opencode`, `copilot` |
 | `agentuino.compileCheck` | Compile after every task that changed code (default on) |
 | `agentuino.permissionMode` | `bypassPermissions` (default), `acceptEdits` or `auto` |
 | `agentuino.gitignoreAll` | Keep the `agentuino/` folder of a sketch out of Git (default on); off = only backups and attachments are ignored |
-| `agentuino.claudePath` / `codexPath` / `vibePath` / `antigravityPath` / `opencodePath` | Agent path, empty = auto-detect |
-| `agentuino.claudeModel` / `codexModel` / `vibeModel` / `antigravityModel` / `opencodeModel` | Model for new chats, empty = agent default. Each chat can choose its own model and effort below the input field. OpenCode takes `provider/model`, e.g. `ollama/qwen2.5-coder` |
+| `agentuino.claudePath` / `codexPath` / `vibePath` / `antigravityPath` / `opencodePath` / `copilotPath` | Agent path, empty = auto-detect |
+| `agentuino.claudeModel` / `codexModel` / `vibeModel` / `antigravityModel` / `opencodeModel` / `copilotModel` | Model for new chats, empty = agent default. Each chat can choose its own model and effort below the input field. OpenCode takes `provider/model`, e.g. `ollama/qwen2.5-coder` |
 | `agentuino.checkForUpdates` | Check for new versions at startup and for new agent configurations at startup, once a day and when an agent rejects an option; nothing is stored without asking (default on) |
 | `agentuino.arduinoCliPath` | Path to arduino-cli, empty = the one bundled with the IDE |
 
@@ -168,7 +169,7 @@ All settings except the models can be changed in ⚙ → *Settings*.
 Before publishing a changed `agentuino/extension/config/agentConfigs.json`, check it against the installed agents. Every option must appear in their help text:
 
 ```
-node .github/scripts/check-agent-configs.js [--codex=<path>] [--vibe=<path>] [--antigravity=<path>] [--opencode=<path>]
+node .github/scripts/check-agent-configs.js [--codex=<path>] [--vibe=<path>] [--antigravity=<path>] [--opencode=<path>] [--copilot=<path>]
 ```
 
 The workflow *Check agent configs* does the same on GitHub: it installs all agents with the commands from the file and runs the check, on every change of the file and every Monday. A red run means an agent changed its options or its install command.
