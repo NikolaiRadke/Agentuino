@@ -4,7 +4,7 @@
 
 Agentuino brings agentic coding into the **Arduino IDE 2.x** and **VS Code**. You describe in a chat what your Arduino should do. An AI agent works directly in your sketch folder: it writes the code, compiles it, fixes its own errors and can even read what your board prints on the serial port. No copy and paste, no extra windows.
 
-Agentuino drives the command line agents **Claude Code**, **Mistral Vibe**, **Codex CLI** (untested), **Antigravity CLI** (free with a Google account), **OpenCode** (any provider, local models via Ollama included) and **Copilot CLI** (untested). It is the little sibling of [AI.duino](https://github.com/NikolaiRadke/AI.duino): no API keys, no feature menus, only the chat.
+Agentuino drives the command line agents **Claude Code**, **Mistral Vibe**, **Codex CLI** (untested), **Antigravity CLI** (free with a Google account), **OpenCode** (any provider, local models via Ollama included) and **Copilot CLI** (GitHub Copilot plan). It is the little sibling of [AI.duino](https://github.com/NikolaiRadke/AI.duino): no API keys, no feature menus, only the chat.
 
 *Englisch? Kein Problem: Agentuino spricht Deutsch, sobald deine Arduino IDE auf Deutsch eingestellt ist.*
 
@@ -75,7 +75,7 @@ The agent **never uploads on its own**, because a board can drive motors or rela
 | [Codex CLI](https://github.com/openai/codex) | `npm install -g @openai/codex` | Experimental, ChatGPT account |
 | [Antigravity CLI](https://antigravity.google/docs/cli/) | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` (Windows: `irm https://antigravity.google/cli/install.ps1 \| iex`) | Free with a Google account (weekly limits) |
 | [OpenCode](https://opencode.ai/docs/) | `curl -fsSL https://opencode.ai/install \| bash` (Windows: `npm install -g opencode-ai`) | Version 1.18 or newer (not 2.x). Many providers, local models via Ollama |
-| [Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli) | `npm install -g @github/copilot` | Experimental, GitHub Copilot plan |
+| [Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli) | `npm install -g @github/copilot` | GitHub Copilot plan |
 
 If no agent is found, the chat shows these commands and checks again after you installed one.
 

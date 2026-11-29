@@ -13,7 +13,7 @@ the agent works directly in your sketch folder, compiles on its own and fixes er
   [Mistral Vibe](https://docs.mistral.ai/vibe) (version 3 or newer), [Antigravity CLI](https://antigravity.google/docs/cli/)
   [OpenCode](https://opencode.ai/docs/) (1.18 or newer, also with local models via Ollama)
   or [Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli).
-  Codex and Copilot support is experimental.
+  Codex support is experimental.
 
 ## How it works
 

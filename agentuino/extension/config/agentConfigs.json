@@ -212,7 +212,6 @@
     },
     "copilot": {
       "name": "Copilot CLI",
-      "experimental": true,
       "command": "copilot",
       "versionArgs": ["--version"],
       "helpArgs": [["--help"]],

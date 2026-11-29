@@ -4,7 +4,7 @@
 
 Copilot CLI, agent configurations that keep themselves up to date safely.
 
-- GitHub Copilot CLI as sixth agent, experimental (copilot --output-format json,
+- GitHub Copilot CLI as sixth agent (copilot --output-format json,
   checked against 1.0.117). No effort levels: Copilot has no option for them
 - New agent configurations are looked for at startup and then once a day,
   the IDE often stays open for days
