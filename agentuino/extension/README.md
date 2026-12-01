@@ -2,7 +2,7 @@
 
 # Agentuino
 
-Agentic coding for Arduino beginners. Describe in the chat what your Arduino should do;
+Agentic coding for Arduino beginners. Describe in the chat what your board should do;
 the agent works directly in your sketch folder, compiles on its own and fixes errors.
 
 ## Requirements

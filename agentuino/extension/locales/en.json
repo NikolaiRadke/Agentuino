@@ -61,13 +61,13 @@
   },
   "chat": {
     "title": "Agentuino",
-    "placeholder": "What should your Arduino do? (Enter = send, Shift+Enter = new line)",
+    "placeholder": "What should your board do? (Enter = send, Shift+Enter = new line)",
     "send": "Send",
     "stop": "Stop",
     "newChat": "+ New",
     "attach": "Attach file",
     "remove": "Remove",
-    "welcome": "Hi! Describe what your Arduino should do. The agent works directly in your sketch folder, compiles on its own and fixes errors.",
+    "welcome": "Hi! Describe what your board should do. The agent works directly in your sketch folder, compiles on its own and fixes errors.",
     "working": "Agent is working …",
     "stopped": "Stopped.",
     "you": "You",
@@ -284,7 +284,7 @@
     "pageTitle": "About Agentuino",
     "quickstart": "🚀 Quick start",
     "step1": "Open the chat: click \"Agentuino\" in the status bar or press",
-    "step2": "Describe in your own words what your Arduino should do.",
+    "step2": "Describe in your own words what your board should do.",
     "step3": "Not happy with the result? ↶ brings back the state before the task.",
     "agents": "🤖 Agents",
     "details": "🔧 Technical details",
@@ -437,7 +437,7 @@
     },
     "afterInstall": "After installing, click 'Check again' here; restarting the IDE is usually not needed.",
     "recheck": "Check again",
-    "found": "{0} found. Now describe what your Arduino should do!",
+    "found": "{0} found. Now describe what your board should do!",
     "stillMissing": "No agent found yet. If you just installed one, restart the IDE once."
   }
 }

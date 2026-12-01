@@ -2,7 +2,7 @@
 
 # Agentuino – Agentic coding for Arduino beginners
 
-Agentuino brings agentic coding into the **Arduino IDE 2.x** and **VS Code**. You describe in a chat what your Arduino should do. An AI agent works directly in your sketch folder: it writes the code, compiles it, fixes its own errors and can even read what your board prints on the serial port. No copy and paste, no extra windows.
+Agentuino brings agentic coding into the **Arduino IDE 2.x** and **VS Code**. You describe in a chat what your board should do. An AI agent works directly in your sketch folder: it writes the code, compiles it, fixes its own errors and can even read what your board prints on the serial port. No copy and paste, no extra windows.
 
 Agentuino drives the command line agents **Claude Code**, **Mistral Vibe**, **Codex CLI** (untested), **Antigravity CLI** (free with a Google account), **OpenCode** (any provider, local models via Ollama included) and **Copilot CLI** (GitHub Copilot plan). It is the little sibling of [AI.duino](https://github.com/NikolaiRadke/AI.duino): no API keys, no feature menus, only the chat.
 
@@ -117,7 +117,7 @@ In VS Code, Agentuino needs [arduino-cli](https://arduino.github.io/arduino-cli/
 ## Usage
 
 - Click **Agentuino** in the status bar or press `Ctrl+Alt+A`. The chat opens next to your code.
-- Describe what your Arduino should do, e.g. *"Let the LED blink faster when I press the button on pin 2."*
+- Describe what your board should do, e.g. *"Let the LED blink faster when I press the button on pin 2."*
 - The chat title opens the list of all chats of this sketch, **+ New** starts a new one.
 - **📁** lists your Agentuino projects: click to open, **@** to mention one in your message.
 - **⚙** opens the project instructions, semantic anchors, knowledge files, project memory, agent selection, settings and the about page.

@@ -61,13 +61,13 @@
   },
   "chat": {
     "title": "Agentuino",
-    "placeholder": "¿Qué debe hacer tu Arduino? (Intro = enviar, Mayús+Intro = nueva línea)",
+    "placeholder": "¿Qué debe hacer tu placa? (Intro = enviar, Mayús+Intro = nueva línea)",
     "send": "Enviar",
     "stop": "Detener",
     "newChat": "+ Nuevo",
     "attach": "Adjuntar archivo",
     "remove": "Quitar",
-    "welcome": "¡Hola! Describe lo que debe hacer tu Arduino. El agente trabaja directamente en la carpeta de tu sketch, compila por sí mismo y corrige los errores.",
+    "welcome": "¡Hola! Describe lo que debe hacer tu placa. El agente trabaja directamente en la carpeta de tu sketch, compila por sí mismo y corrige los errores.",
     "working": "El agente está trabajando …",
     "stopped": "Detenido.",
     "you": "Tú",
@@ -284,7 +284,7 @@
     "pageTitle": "Acerca de Agentuino",
     "quickstart": "🚀 Inicio rápido",
     "step1": "Abre el chat: haz clic en «Agentuino» en la barra de estado o pulsa",
-    "step2": "Describe con tus palabras lo que debe hacer tu Arduino.",
+    "step2": "Describe con tus palabras lo que debe hacer tu placa.",
     "step3": "¿No te gusta el resultado? ↶ recupera el estado anterior a la tarea.",
     "agents": "🤖 Agentes",
     "details": "🔧 Detalles técnicos",
@@ -437,7 +437,7 @@
     },
     "afterInstall": "Después de instalar, haz clic aquí en «Comprobar de nuevo»; normalmente no hace falta reiniciar el IDE.",
     "recheck": "Comprobar de nuevo",
-    "found": "{0} encontrado. ¡Ahora describe lo que debe hacer tu Arduino!",
+    "found": "{0} encontrado. ¡Ahora describe lo que debe hacer tu placa!",
     "stillMissing": "Todavía no se ha encontrado ningún agente. Si acabas de instalar uno, reinicia el IDE una vez."
   }
 }
